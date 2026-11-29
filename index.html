@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf3">
+  <title>Happy 25th Birthday, Fadekemi</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 24px;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #5b1f2b;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, .18), transparent 25%),
+        radial-gradient(circle at 85% 75%, rgba(184, 107, 120, .18), transparent 28%),
+        #fffaf3;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 680px);
+      padding: clamp(36px, 8vw, 70px) clamp(22px, 6vw, 44px);
+      text-align: center;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(212, 175, 55, .45);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(91, 31, 43, .14);
+      backdrop-filter: blur(12px);
+    }
+
+    .age {
+      margin: 0 0 18px;
+      color: #c89b32;
+      font-size: 30px;
+      letter-spacing: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 8vw, 70px);
+      font-weight: normal;
+      line-height: 1.08;
+    }
+
+    .name {
+      color: #a43f56;
+      font-style: italic;
+    }
+
+    .message {
+      max-width: 460px;
+      margin: 24px auto 28px;
+      color: #76525a;
+      font: 18px/1.7 Arial, sans-serif;
+    }
+
+    .music-note {
+      margin: 0 0 12px;
+      color: #76525a;
+      font: 14px/1.5 Arial, sans-serif;
+    }
+
+    .music-player {
+      display: block;
+      width: 100%;
+      max-width: 660px;
+      height: 175px;
+      margin: 0 auto 16px;
+      overflow: hidden;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+    }
+
+    button {
+      padding: 13px 20px;
+      border: 1px solid #b88b35;
+      border-radius: 999px;
+      color: #753141;
+      background: #fff;
+      font: 14px/1.4 Arial, sans-serif;
+      cursor: pointer;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      background: #fff7e8;
+      box-shadow: 0 8px 20px rgba(184, 139, 53, .16);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #a43f56;
+      outline-offset: 3px;
+    }
+
+    .plans {
+      margin-top: 34px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(184, 139, 53, .28);
+      color: #76525a;
+      font-family: Arial, sans-serif;
+    }
+
+    .plans h2 {
+      margin: 0 0 8px;
+      color: #753141;
+      font: normal 24px Georgia, "Times New Roman", serif;
+    }
+
+    .plans > p {
+      line-height: 1.6;
+    }
+
+    .plan-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    #planResult {
+      min-height: 24px;
+      margin-bottom: 0;
+      color: #753141;
+      font-weight: bold;
+    }
+
+    .spark {
+      position: fixed;
+      top: -24px;
+      z-index: 1;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(720deg);
+        opacity: .15;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+
+      .spark {
+        animation-duration: 1s !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <p class="age">XXV</p>
+
+    <h1>
+      Happy 25th Birthday,<br>
+      <span class="name">Fadekemi</span>
+    </h1>
+
+    <p class="message">
+      Happy 25th birthday, I love you.<br>
+      May this year be as beautiful, warm, and unforgettable as you are.
+    </p>
+
+    <p class="music-note">A song for your birthday: “Sweet One” by Wizkid</p>
+    <iframe
+      class="music-player"
+      title="Apple Music player for Sweet One by Wizkid"
+      src="https://embed.music.apple.com/gb/album/sweet-one/1531532301?i=1531532615"
+      allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write"
+      sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation">
+    </iframe>
+
+    <button id="celebrate" type="button">Celebrate with confetti ✨</button>
+
+    <section class="plans" aria-labelledby="plans-heading">
+      <h2 id="plans-heading">How would you like to celebrate?</h2>
+      <p>Pick whatever sounds best—no pressure.</p>
+
+      <div class="plan-options">
+        <button class="plan-choice" data-plan="out" type="button">
+          Go out together 🎉
+        </button>
+        <button class="plan-choice" data-plan="home" type="button">
+          Stay in—and fuck🌚
+        </button>
+      </div>
+
+      <p id="planResult" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script>
+    const celebrateButton = document.querySelector("#celebrate");
+    const planResult = document.querySelector("#planResult");
+
+    function celebrate() {
+      for (let i = 0; i < 55; i++) {
+        const spark = document.createElement("span");
+        spark.className = "spark";
+        spark.textContent = i % 3 === 0 ? "♥" : "✦";
+        spark.style.left = Math.random() * 100 + "vw";
+        spark.style.color = ["#c89b32", "#b86b78", "#8a2e43"][i % 3];
+        spark.style.fontSize = 12 + Math.random() * 18 + "px";
+        spark.style.setProperty("--drift", (Math.random() - 0.5) * 200 + "px");
+        spark.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+        document.body.append(spark);
+        setTimeout(() => spark.remove(), 8000);
+      }
+    }
+
+    celebrateButton.addEventListener("click", celebrate);
+
+    document.querySelectorAll(".plan-choice").forEach((choice) => {
+      choice.addEventListener("click", () => {
+        planResult.textContent = choice.dataset.plan === "out"
+          ? "Going out together—sounds lovely! 💛"
+          : "A cozy night in—and intimacy only if we both want to—sounds lovely! 💛";
+      });
+    });
+
+    setTimeout(celebrate, 500);
+  </script>
+</body>
+</html>
